@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'IBM Plex Sans KR', system-ui, sans-serif;
+    --font-body: 'IBM Plex Sans KR', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #f6f8fc;
+    color: #0f172a;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tablet-friendly large tactile timeline slider */
+input[type='range'].timeline-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].timeline-slider::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+input[type='range'].timeline-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #1d4ed8;
+  border: 4px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+  margin-top: -9px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].timeline-slider::-webkit-slider-thumb:hover,
+input[type='range'].timeline-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type='range'].timeline-slider::-moz-range-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+input[type='range'].timeline-slider::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #1d4ed8;
+  border: 4px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+}
+
+@keyframes gentleDrive {
+  0% {
+    transform: translateX(-80px);
+  }
+  100% {
+    transform: translateX(920px);
+  }
+}
+
+@keyframes gentleDriveReverse {
+  0% {
+    transform: translateX(920px);
+  }
+  100% {
+    transform: translateX(-80px);
+  }
+}
+
+@keyframes ktxSpeed {
+  0% {
+    transform: translateX(-260px);
+  }
+  100% {
+    transform: translateX(1020px);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-drive-slow {
+  animation: gentleDrive 18s linear infinite;
+}
+
+.animate-drive-med {
+  animation: gentleDrive 13s linear infinite;
+}
+
+.animate-drive-reverse {
+  animation: gentleDriveReverse 15s linear infinite;
+}
+
+.animate-ktx {
+  animation: ktxSpeed 7.5s linear infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drive-slow,
+  .animate-drive-med,
+  .animate-drive-reverse,
+  .animate-ktx,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}

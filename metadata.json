@@ -1,0 +1,6 @@
+{
+  "name": "대한민국 경제 타임머신",
+  "description": "2022 개정 초등 6학년 사회 교육과정에 맞춘 1960년대~2020년대 대한민국 경제 변천사 및 도시 변화 시뮬레이션 학습 웹앱",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
